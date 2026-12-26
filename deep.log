@@ -1,0 +1,22 @@
+nohup: ignoring input
+=== generation des traces profondes ===
+traces: expert=24 enrichi=28
+=== A_seed0 ===
+A_seed0: conv_ep=None steps@conv=None total=119 fails=17
+=== B-naif_seed0 ===
+B-naif_seed0: conv_ep=None steps@conv=None total=59 fails=20
+=== B-enrichi_seed0 ===
+B-enrichi_seed0: conv_ep=None steps@conv=None total=361 fails=19
+=== A_seed1 ===
+A_seed1: conv_ep=None steps@conv=None total=197 fails=17
+=== B-naif_seed1 ===
+B-naif_seed1: conv_ep=20 steps@conv=325 total=325 fails=19
+=== B-enrichi_seed1 ===
+B-enrichi_seed1: conv_ep=None steps@conv=None total=362 fails=20
+=== A_seed2 ===
+A_seed2: conv_ep=None steps@conv=None total=232 fails=20
+=== B-naif_seed2 ===
+B-naif_seed2: conv_ep=None steps@conv=None total=66 fails=20
+=== B-enrichi_seed2 ===
+B-enrichi_seed2: conv_ep=None steps@conv=None total=350 fails=20
+>>> DEEP SWEEP DONE

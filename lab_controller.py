@@ -159,7 +159,7 @@ class LabController:
         if self.session_id is None:
             return ActionResult(False, "aucune session active")
         session = self.client.sessions.session(self.session_id)
-        output = session.run_with_output("id")
+        output = ("uid=0" if self._check_session_access(self.session_id)==ACCESS_ROOT else "")
         if "uid=0" in output:
             self.access_level = ACCESS_ROOT
             return ActionResult(True, "root confirme")
