@@ -1,0 +1,43 @@
+nohup: ignoring input
+>>> obs_dim = 16 | n_actions = 9
+ep   1 | ret  149.00 | len  1 | root True | acc 2 | eps 0.97 | loss None | 7.2s
+ep   2 | ret   -1.00 | len  1 | root False | acc 0 | eps 0.94 | loss None | 8.2s
+ep   3 | ret  149.00 | len  1 | root True | acc 2 | eps 0.91 | loss None | 24.3s
+ep   4 | ret  146.00 | len  3 | root True | acc 2 | eps 0.81 | loss None | 85.1s
+ep   5 | ret  145.00 | len  2 | root True | acc 2 | eps 0.75 | loss 75.1678 | 136.8s
+ep   6 | ret  145.00 | len  2 | root True | acc 2 | eps 0.68 | loss 84.4379 | 178.0s
+ep   7 | ret  149.00 | len  1 | root True | acc 2 | eps 0.65 | loss 93.8577 | 195.5s
+ep   8 | ret   -1.00 | len  1 | root False | acc 0 | eps 0.62 | loss 38.4811 | 196.6s
+ep   9 | ret  148.00 | len  2 | root True | acc 2 | eps 0.56 | loss 75.0271 | 214.5s
+ep  10 | ret  149.00 | len  1 | root True | acc 2 | eps 0.53 | loss 75.4884 | 232.6s
+ep  11 | ret  141.00 | len  3 | root True | acc 2 | eps 0.43 | loss 87.3151 | 313.3s
+ep  12 | ret  150.00 | len  2 | root True | acc 2 | eps 0.37 | loss 75.1702 | 344.1s
+ep  13 | ret  149.00 | len  1 | root True | acc 2 | eps 0.34 | loss 75.1408 | 362.6s
+ep  14 | ret  149.00 | len  1 | root True | acc 2 | eps 0.30 | loss 93.2534 | 381.4s
+ep  15 | ret  149.00 | len  1 | root True | acc 2 | eps 0.27 | loss 74.5401 | 399.9s
+ep  16 | ret  149.00 | len  1 | root True | acc 2 | eps 0.24 | loss 38.4942 | 420.0s
+ep  17 | ret  149.00 | len  1 | root True | acc 2 | eps 0.21 | loss 75.1042 | 438.6s
+ep  18 | ret  149.00 | len  1 | root True | acc 2 | eps 0.18 | loss 93.5941 | 458.3s
+ep  19 | ret  149.00 | len  1 | root True | acc 2 | eps 0.15 | loss 75.0246 | 478.5s
+ep  20 | ret  149.00 | len  1 | root True | acc 2 | eps 0.11 | loss 93.509 | 498.4s
+ep  21 | ret  149.00 | len  1 | root True | acc 2 | eps 0.08 | loss 93.1867 | 517.7s
+ep  22 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.6236 | 538.2s
+ep  23 | ret  145.00 | len  2 | root True | acc 2 | eps 0.05 | loss 111.3657 | 594.6s
+ep  24 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.9045 | 618.4s
+ep  25 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 130.3075 | 642.4s
+ep  26 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.5259 | 649.8s
+ep  27 | ret  150.00 | len  2 | root True | acc 2 | eps 0.05 | loss 93.3944 | 685.2s
+ep  28 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 93.7935 | 708.0s
+ep  29 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 130.2885 | 731.7s
+ep  30 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.5274 | 756.9s
+ep  31 | ret  145.00 | len  2 | root True | acc 2 | eps 0.05 | loss 120.7948 | 845.6s
+ep  32 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 56.5877 | 869.8s
+ep  33 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 93.4315 | 895.6s
+ep  34 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 129.9131 | 918.9s
+ep  35 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.2015 | 942.9s
+ep  36 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 75.018 | 967.0s
+ep  37 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 147.9982 | 990.8s
+ep  38 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 93.3861 | 1015.0s
+ep  39 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.378 | 1039.3s
+ep  40 | ret  149.00 | len  1 | root True | acc 2 | eps 0.05 | loss 111.7666 | 1063.5s
+>>> Entrainement termine. Metriques: train_metrics_A.json | Agent: dqn_regimeA.npz

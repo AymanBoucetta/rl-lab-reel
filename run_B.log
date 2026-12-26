@@ -1,0 +1,23 @@
+>>> offline: 12 transitions chargees dans le buffer
+>>> offline: 300 pas de gradient (loss~70.003)
+ep  1 | ret  -80.0 | len 20 | root False | eps 0.180
+ep  2 | ret  -13.0 | len  4 | root False | eps 0.176
+ep  3 | ret  -80.0 | len 20 | root False | eps 0.156
+ep  4 | ret   -5.0 | len  2 | root False | eps 0.154
+ep  5 | ret  -77.0 | len 20 | root False | eps 0.134
+ep  6 | ret  -77.0 | len 20 | root False | eps 0.114
+ep  7 | ret  -80.0 | len 20 | root False | eps 0.094
+ep  8 | ret  -75.0 | len 20 | root False | eps 0.074
+ep  9 | ret  150.0 | len  2 | root True | eps 0.072
+ep 10 | ret  150.0 | len  2 | root True | eps 0.070
+ep 11 | ret  149.0 | len  3 | root True | eps 0.067
+ep 12 | ret  150.0 | len  2 | root True | eps 0.065
+ep 13 | ret  150.0 | len  2 | root True | eps 0.063
+ep 14 | ret  150.0 | len  2 | root True | eps 0.061
+ep 15 | ret  150.0 | len  2 | root True | eps 0.059
+ep 16 | ret  150.0 | len  2 | root True | eps 0.057
+ep 17 | ret  150.0 | len  2 | root True | eps 0.055
+ep 18 | ret  146.0 | len  3 | root True | eps 0.052
+ep 19 | ret  150.0 | len  2 | root True | eps 0.050
+ep 20 | ret  150.0 | len  2 | root True | eps 0.050
+>>> regime B termine | 152 pas reels online | checkpoint dqn_regimeB.npz

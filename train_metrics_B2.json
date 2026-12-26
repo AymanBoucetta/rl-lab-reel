@@ -1,0 +1,162 @@
+[
+  {
+    "episode": 1,
+    "return": -80.0,
+    "length": 20,
+    "root": false,
+    "epsilon": 0.18,
+    "real_steps_cumul": 20
+  },
+  {
+    "episode": 2,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.17800000000000002,
+    "real_steps_cumul": 22
+  },
+  {
+    "episode": 3,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.17600000000000002,
+    "real_steps_cumul": 24
+  },
+  {
+    "episode": 4,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.17400000000000002,
+    "real_steps_cumul": 26
+  },
+  {
+    "episode": 5,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.17200000000000001,
+    "real_steps_cumul": 28
+  },
+  {
+    "episode": 6,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.17,
+    "real_steps_cumul": 30
+  },
+  {
+    "episode": 7,
+    "return": 146.0,
+    "length": 3,
+    "root": true,
+    "epsilon": 0.167,
+    "real_steps_cumul": 33
+  },
+  {
+    "episode": 8,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.165,
+    "real_steps_cumul": 35
+  },
+  {
+    "episode": 9,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.163,
+    "real_steps_cumul": 37
+  },
+  {
+    "episode": 10,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.161,
+    "real_steps_cumul": 39
+  },
+  {
+    "episode": 11,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.159,
+    "real_steps_cumul": 41
+  },
+  {
+    "episode": 12,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.157,
+    "real_steps_cumul": 43
+  },
+  {
+    "episode": 13,
+    "return": 146.0,
+    "length": 3,
+    "root": true,
+    "epsilon": 0.154,
+    "real_steps_cumul": 46
+  },
+  {
+    "episode": 14,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.152,
+    "real_steps_cumul": 48
+  },
+  {
+    "episode": 15,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.15000000000000002,
+    "real_steps_cumul": 50
+  },
+  {
+    "episode": 16,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.148,
+    "real_steps_cumul": 52
+  },
+  {
+    "episode": 17,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.14600000000000002,
+    "real_steps_cumul": 54
+  },
+  {
+    "episode": 18,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.14400000000000002,
+    "real_steps_cumul": 56
+  },
+  {
+    "episode": 19,
+    "return": 150.0,
+    "length": 2,
+    "root": true,
+    "epsilon": 0.14200000000000002,
+    "real_steps_cumul": 58
+  },
+  {
+    "episode": 20,
+    "return": 146.0,
+    "length": 3,
+    "root": true,
+    "epsilon": 0.139,
+    "real_steps_cumul": 61
+  }
+]

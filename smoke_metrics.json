@@ -1,0 +1,22 @@
+[
+  {
+    "episode": 1,
+    "return": 149.0,
+    "length": 1,
+    "success_root": true,
+    "max_access": 2,
+    "epsilon": 0.953,
+    "avg_loss": null,
+    "elapsed_s": 7.1
+  },
+  {
+    "episode": 2,
+    "return": -1.0,
+    "length": 1,
+    "success_root": false,
+    "max_access": 0,
+    "epsilon": 0.905,
+    "avg_loss": null,
+    "elapsed_s": 8.2
+  }
+]

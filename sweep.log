@@ -1,0 +1,20 @@
+nohup: ignoring input
+=== A_seed0 ===
+A_seed0: conv_ep=15 steps@conv=59 total=70 fails=6
+=== B-naif_seed0 ===
+B-naif_seed0: conv_ep=9 steps@conv=128 total=148 fails=8
+=== B-enrichi_seed0 ===
+B-enrichi_seed0: conv_ep=2 steps@conv=22 total=56 fails=1
+=== A_seed1 ===
+A_seed1: conv_ep=17 steps@conv=61 total=64 fails=6
+=== B-naif_seed1 ===
+B-naif_seed1: conv_ep=13 steps@conv=204 total=214 fails=9
+=== B-enrichi_seed1 ===
+B-enrichi_seed1: conv_ep=7 steps@conv=89 total=115 fails=5
+=== A_seed2 ===
+A_seed2: conv_ep=18 steps@conv=85 total=85 fails=7
+=== B-naif_seed2 ===
+B-naif_seed2: conv_ep=8 steps@conv=125 total=145 fails=5
+=== B-enrichi_seed2 ===
+B-enrichi_seed2: conv_ep=6 steps@conv=48 total=92 fails=3
+>>> SWEEP DONE
