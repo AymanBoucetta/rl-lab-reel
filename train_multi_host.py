@@ -49,19 +49,25 @@ def evaluate(env, agent, n):
     return succ / n, rew / n, steps / n
 
 
-def train(real=False, episodes=2000, seed=0, eval_every=100, out_prefix="dqn_multi"):
+def train(real=False, episodes=2000, seed=0, eval_every=100, out_prefix="dqn_multi",
+          warmstart=None, eps_decay=0):
     ctrl = RealMultiHostController() if real else MockMultiHostController()
     env = MultiHostEnv(ctrl)
     assert env.obs_dim == OBS_DIM and env.n_actions == N_ACTIONS, "dimensions incoherentes"
 
-    # L'exploration doit couvrir une bonne partie des interactions attendues.
-    eps_decay = max(2000, episodes * 6)
+    # Decroissance d'epsilon : explicite si fournie, sinon proportionnelle au
+    # volume d'interactions attendu.
+    eps_decay_steps = eps_decay if eps_decay > 0 else max(2000, episodes * 6)
     agent = DQNAgent(
         env.obs_dim, env.n_actions,
         hidden=64, lr=1e-3, gamma=0.95,
         buffer_size=10000, batch_size=64, target_update=100,
-        eps_start=1.0, eps_end=0.05, eps_decay_steps=eps_decay, seed=seed,
+        eps_start=(0.3 if warmstart else 1.0), eps_end=0.05,
+        eps_decay_steps=eps_decay_steps, seed=seed,
     )
+    if warmstart:
+        agent.load(warmstart)
+        print(f"[warmstart] modele charge depuis {warmstart} (eps_start=0.3)")
 
     n_eval = 20 if not real else 3
     curve = []            # [(episode, eval_succes, eval_reward, eval_pas), ...]
@@ -72,15 +78,27 @@ def train(real=False, episodes=2000, seed=0, eval_every=100, out_prefix="dqn_mul
         s = env.reset()
         done = False
         info = {}
+        ep_r = 0.0
         while not done:
             a = agent.select_action(s)
             ns, r, done, info = env.step(a)
             agent.store(s, a, r, ns, done)
             agent.learn()
             s = ns
+            ep_r += r
         train_succ.append(int(info.get("all_root", False)))
 
-        if ep % eval_every == 0:
+        if real:
+            # Episodes lents : on logge CHAQUE episode pour suivre en direct,
+            # et on sauvegarde regulierement (securite si msfrpcd lache).
+            roll = float(np.mean(train_succ[-20:]))
+            print(f"ep {ep:3d} | eps={agent.epsilon():.2f} | "
+                  f"root x3={bool(info.get('all_root'))} | rew={ep_r:+.0f} | "
+                  f"pas={info['steps']} | succ(20)={roll:.2f}")
+            if ep % max(5, eval_every) == 0:
+                agent.save(out_prefix + ".npz")
+            time.sleep(1)  # laisser respirer msfrpcd entre deux episodes
+        elif ep % eval_every == 0:
             sr, rr, st = evaluate(env, agent, n_eval)
             roll = float(np.mean(train_succ[-100:]))
             curve.append((ep, sr, rr, st))
@@ -137,6 +155,10 @@ if __name__ == "__main__":
     ap.add_argument("--episodes", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--eval-every", type=int, default=100)
+    ap.add_argument("--warmstart", default=None,
+                    help="charger un modele avant d'entrainer (fine-tuning)")
+    ap.add_argument("--eps-decay", type=int, default=0,
+                    help="pas de decroissance d'epsilon (0 = auto)")
     args = ap.parse_args()
     if args.eval_real:
         eval_real(model_path=args.model, episodes=max(1, min(args.episodes, 5)))
@@ -145,4 +167,5 @@ if __name__ == "__main__":
             real=args.real, episodes=args.episodes, seed=args.seed,
             eval_every=args.eval_every,
             out_prefix="dqn_multi_real" if args.real else "dqn_multi_mock",
+            warmstart=args.warmstart, eps_decay=args.eps_decay,
         )
