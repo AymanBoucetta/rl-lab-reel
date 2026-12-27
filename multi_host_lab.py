@@ -24,6 +24,7 @@ exactement a ce qui a ete verifie au nmap + exploite reellement.
 """
 
 import argparse
+import random
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -294,17 +295,33 @@ class RealMultiHostController:
 # =====================================================================
 
 class MockMultiHostController:
-    """Simule le labo a l'identique pour valider la logique (aucun reseau)."""
+    """Simule le labo (aucun reseau) pour valider la logique et entrainer vite.
 
-    # carte reelle verifiee : hote -> (port ouvert, exploit gagnant)
-    GROUND_TRUTH = {
-        0: (21, "vsftpd"),     # .11
-        1: (139, "samba"),     # .12  (139/445, on suit 139)
-        2: (1524, "bindshell"),  # .13
-    }
+    randomize=False : assignation fixe, identique au vrai labo verifie.
+    randomize=True  : a chaque episode, on tire au hasard quelle machine
+                      expose quelle faille (domain randomization). Oblige
+                      l'agent a apprendre la regle generale "port -> exploit"
+                      plutot que de memoriser "slot -> exploit" -> generalisation.
+    """
 
-    def __init__(self):
+    # (exploit gagnant, port ouvert) des 3 failles reellement exploitables
+    VULNS = [("vsftpd", 21), ("samba", 139), ("bindshell", 1524)]
+    # carte fixe, identique au vrai labo : hote -> (port, exploit)
+    DEFAULT_TRUTH = {0: (21, "vsftpd"), 1: (139, "samba"), 2: (1524, "bindshell")}
+
+    def __init__(self, randomize=False, seed=None):
+        self.randomize = randomize
+        self.rng = random.Random(seed)
         self.state = [HostState() for _ in range(N_HOSTS)]
+        self.truth = dict(self.DEFAULT_TRUTH)
+
+    def _assign(self):
+        if self.randomize:
+            vulns = self.VULNS[:]
+            self.rng.shuffle(vulns)
+            self.truth = {i: (vulns[i][1], vulns[i][0]) for i in range(N_HOSTS)}
+        else:
+            self.truth = dict(self.DEFAULT_TRUTH)
 
     def net_discovery(self):
         found_new = any(not self.state[i].up for i in range(N_HOSTS))
@@ -315,13 +332,13 @@ class MockMultiHostController:
     def recon(self, host_idx):
         if not self.state[host_idx].up:
             return False  # on ne scanne rien d'utile sans decouverte prealable
-        real_port, _ = self.GROUND_TRUTH[host_idx]
+        real_port, _ = self.truth[host_idx]
         new_info = not self.state[host_idx].ports_open[real_port]
         self.state[host_idx].ports_open[real_port] = True
         return new_info
 
     def exploit(self, host_idx, op_name):
-        real_port, real_exploit = self.GROUND_TRUTH[host_idx]
+        real_port, real_exploit = self.truth[host_idx]
         # il faut avoir decouvert le port (recon-gating) ET choisir le bon exploit
         if not self.state[host_idx].ports_open.get(EXPLOIT_REQUIRED_PORT.get(op_name), False):
             return False
@@ -336,6 +353,7 @@ class MockMultiHostController:
 
     def reset(self):
         self.state = [HostState() for _ in range(N_HOSTS)]
+        self._assign()
 
 
 # =====================================================================

@@ -50,8 +50,9 @@ def evaluate(env, agent, n):
 
 
 def train(real=False, episodes=2000, seed=0, eval_every=100, out_prefix="dqn_multi",
-          warmstart=None, eps_decay=0):
-    ctrl = RealMultiHostController() if real else MockMultiHostController()
+          warmstart=None, eps_decay=0, randomize=False):
+    ctrl = (RealMultiHostController() if real
+            else MockMultiHostController(randomize=randomize, seed=seed))
     env = MultiHostEnv(ctrl)
     assert env.obs_dim == OBS_DIM and env.n_actions == N_ACTIONS, "dimensions incoherentes"
 
@@ -159,13 +160,22 @@ if __name__ == "__main__":
                     help="charger un modele avant d'entrainer (fine-tuning)")
     ap.add_argument("--eps-decay", type=int, default=0,
                     help="pas de decroissance d'epsilon (0 = auto)")
+    ap.add_argument("--randomize", action="store_true",
+                    help="mock : assignation faille<->hote aleatoire par episode "
+                         "(domain randomization -> generalisation)")
     args = ap.parse_args()
     if args.eval_real:
         eval_real(model_path=args.model, episodes=max(1, min(args.episodes, 5)))
     else:
+        if args.real:
+            prefix = "dqn_multi_real"
+        elif args.randomize:
+            prefix = "dqn_multi_rand"
+        else:
+            prefix = "dqn_multi_mock"
         train(
             real=args.real, episodes=args.episodes, seed=args.seed,
-            eval_every=args.eval_every,
-            out_prefix="dqn_multi_real" if args.real else "dqn_multi_mock",
+            eval_every=args.eval_every, out_prefix=prefix,
             warmstart=args.warmstart, eps_decay=args.eps_decay,
+            randomize=args.randomize,
         )
