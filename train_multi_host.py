@@ -1,0 +1,148 @@
+"""
+train_multi_host.py — Entrainement DQN sur l'environnement pentest MULTI-HOTES.
+
+Bonne pratique : on entraine d'abord sur le MOCK (rapide, deterministe, aucun
+reseau) pour PROUVER que l'agent apprend la tache (decouverte -> scan -> bon
+exploit par hote -> root sur les 3). On transfere/fine-tune ensuite sur le vrai
+labo (lent) avec --real.
+
+Usage :
+  python train_multi_host.py                      # mock, 2000 episodes
+  python train_multi_host.py --episodes 3000 --seed 1
+  python train_multi_host.py --real --episodes 60 # vrai labo (lent)
+
+Evaluation = politique GREEDY (epsilon=0) : c'est la vraie mesure de ce que
+l'agent a appris, independamment de l'exploration.
+"""
+import argparse
+import json
+import time
+
+import numpy as np
+
+from dqn_agent import DQNAgent
+from multi_host_lab import (
+    MultiHostEnv, MockMultiHostController, RealMultiHostController,
+    OBS_DIM, N_ACTIONS,
+)
+
+
+def evaluate(env, agent, n):
+    """n episodes en politique greedy -> (taux_succes, reward_moyen, pas_moyen)."""
+    succ = 0
+    rew = 0.0
+    steps = 0
+    for _ in range(n):
+        s = env.reset()
+        done = False
+        info = {}
+        ep_r = 0.0
+        t = 0
+        while not done:
+            a = agent.select_action(s, greedy=True)
+            s, r, done, info = env.step(a)
+            ep_r += r
+            t += 1
+        succ += int(info.get("all_root", False))
+        rew += ep_r
+        steps += t
+    return succ / n, rew / n, steps / n
+
+
+def train(real=False, episodes=2000, seed=0, eval_every=100, out_prefix="dqn_multi"):
+    ctrl = RealMultiHostController() if real else MockMultiHostController()
+    env = MultiHostEnv(ctrl)
+    assert env.obs_dim == OBS_DIM and env.n_actions == N_ACTIONS, "dimensions incoherentes"
+
+    # L'exploration doit couvrir une bonne partie des interactions attendues.
+    eps_decay = max(2000, episodes * 6)
+    agent = DQNAgent(
+        env.obs_dim, env.n_actions,
+        hidden=64, lr=1e-3, gamma=0.95,
+        buffer_size=10000, batch_size=64, target_update=100,
+        eps_start=1.0, eps_end=0.05, eps_decay_steps=eps_decay, seed=seed,
+    )
+
+    n_eval = 20 if not real else 3
+    curve = []            # [(episode, eval_succes, eval_reward, eval_pas), ...]
+    train_succ = []       # succes par episode d'entrainement (moyenne glissante)
+    t0 = time.time()
+
+    for ep in range(1, episodes + 1):
+        s = env.reset()
+        done = False
+        info = {}
+        while not done:
+            a = agent.select_action(s)
+            ns, r, done, info = env.step(a)
+            agent.store(s, a, r, ns, done)
+            agent.learn()
+            s = ns
+        train_succ.append(int(info.get("all_root", False)))
+
+        if ep % eval_every == 0:
+            sr, rr, st = evaluate(env, agent, n_eval)
+            roll = float(np.mean(train_succ[-100:]))
+            curve.append((ep, sr, rr, st))
+            print(f"ep {ep:5d} | eps={agent.epsilon():.2f} | "
+                  f"train_succ(100)={roll:.2f} | EVAL succ={sr:.2f} "
+                  f"rew={rr:+.0f} pas={st:.1f}")
+
+    dt = time.time() - t0
+    fsucc, frew, fsteps = evaluate(env, agent, 50 if not real else 5)
+    print(f"\n=== FINAL ({'REEL' if real else 'MOCK'}) ===")
+    print(f"succes greedy = {fsucc:.2f} | reward moyen = {frew:+.0f} | "
+          f"pas moyen = {fsteps:.1f} | duree = {dt:.1f}s")
+
+    agent.save(out_prefix + ".npz")
+    with open(out_prefix + "_curve.json", "w") as f:
+        json.dump({"curve": curve, "final": [fsucc, frew, fsteps]}, f)
+    print(f"modele -> {out_prefix}.npz | courbe -> {out_prefix}_curve.json")
+    return fsucc
+
+
+def eval_real(model_path="dqn_multi_mock.npz", episodes=3):
+    """Deploie un modele deja entraine (ex. sur mock) sur le VRAI labo, en
+    politique greedy, avec log par pas. C'est la demonstration de transfert :
+    un agent entraine hors-ligne resout le vrai reseau."""
+    env = MultiHostEnv(RealMultiHostController())
+    agent = DQNAgent(env.obs_dim, env.n_actions)
+    agent.load(model_path)
+    print(f"=== DEPLOIEMENT sur le VRAI labo (modele {model_path}) ===")
+    wins = 0
+    for ep in range(1, episodes + 1):
+        s = env.reset()
+        done = False
+        info = {}
+        total = 0.0
+        print(f"--- episode reel {ep} ---")
+        while not done:
+            a = agent.select_action(s, greedy=True)
+            s, r, done, info = env.step(a)
+            total += r
+            print(f"  a={a:2d} | r={r:+4.0f} | {info['info']}")
+        ok = bool(info.get("all_root", False))
+        wins += int(ok)
+        print(f"  -> root x3 = {ok} | reward {total:+.0f} | pas {info['steps']}")
+    print(f"\n=== {wins}/{episodes} episodes reussis sur le vrai reseau ===")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--real", action="store_true", help="entrainer sur le vrai labo")
+    ap.add_argument("--eval-real", action="store_true",
+                    help="deployer un modele entraine sur le vrai labo (greedy)")
+    ap.add_argument("--model", default="dqn_multi_mock.npz",
+                    help="modele a charger pour --eval-real")
+    ap.add_argument("--episodes", type=int, default=2000)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--eval-every", type=int, default=100)
+    args = ap.parse_args()
+    if args.eval_real:
+        eval_real(model_path=args.model, episodes=max(1, min(args.episodes, 5)))
+    else:
+        train(
+            real=args.real, episodes=args.episodes, seed=args.seed,
+            eval_every=args.eval_every,
+            out_prefix="dqn_multi_real" if args.real else "dqn_multi_mock",
+        )
